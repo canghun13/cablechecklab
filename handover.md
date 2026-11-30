@@ -2,7 +2,7 @@
 
 This document is the environment-independent operating record for the project. Treat GitHub `origin/main` plus this file as the baseline at the start of every work session. Do not assume that a local checkout is current.
 
-**Current expansion authority (2026-11-23):** this week's explicit request sets a maximum of one strong new cluster per calendar week, integrated with the weekly review/growth work. It supersedes the Nov5 session's unlimited-count exception for the current workflow. Do not use the cap or absent GSC traffic as a quality-based HOLD reason. Four independent useful Tools, original utility, source/competition/maintenance evidence and QA remain required; no numeric publishing rate guarantees Google indexing. Earlier authority/cap records below are historical context.
+**Current expansion authority (2026-11-30):** up to one strong new cluster per calendar week, integrated with the weekly review and growth work. Four independent useful Tools, original utility, authoritative sources, competitive separation and QA are required. Neither absent GSC traffic nor the cap is a quality-based HOLD reason. Earlier exceptions are historical.
 
 ## Project identity
 
@@ -2701,3 +2701,56 @@ Normal Chrome and Googlebot Smartphone requests returned identical final HTML fo
 - DeletedonlythetwoownedtemporaryNov23report/auditscriptsoutsideGit;userCSV/ZIPuntouched. No previewserverwaslaunchedbecausebrowsercouldnotstart. CUAfailedstartupwasclosedoutwithcompletion_summary;noownedworkingtab/viewporttocleanup.
 - Finalweeklydocumentationcommit=thiscloseoutcommit;resolveitsownSHAfrom`git log -1`/`git rev-parse HEAD`afterpushratherthanembedananticipatedhash. Checkits**exactSHA**PagesstatusandcurrentHTTPsource,butrecordthatdocumentationdeploymentdoes**not**releasePPSrepairorreplaceactualbrowserQA. VerifylocalHEAD=fetchedorigin/main=actualremotemain,ahead/behind0/0,cleantree;reportactualfinalSHAandthependingcandidatebranchseparately.
 - **Overallstatus:weeklyanalysis/discoveryandcandidateimplementationpreservationcomplete;publicrepairreleaseblocked/uncompleted.** BlockerisWindowsbrowserstartup1920,notmissingattachments/repository/userpath. Noadditionaluserreportuploadrequired. Resumeexistingcandidateafteractualbrowsertoolworks;donotrepeatmarketresearchorinstall/resetprogramstohidetheQAblocker.
+
+## Weekly integrated review — 2026-11-30
+
+### Baseline and inputs
+
+- Started clean on `main` at **33c6c0854ad872a12cc91a139748b9e27cdf3775**. Actual GitHub main, fetched origin/main and HEAD matched, divergence 0/0. Verified retained PPS branch at fe33387be937ea43b72c93ee81924a51f9fd9b95. No AGENTS.md found at repo or parent scopes. No pull, clone, reset, unknown-work overwrite, installation, reconfiguration or hosting migration. Ordinary local execution and browser tools work now; approved network/Git operations used existing privileges and tools only.
+- Start and final public inventory: **112 HTML / 111 sitemap URLs / 59 Tools / 13 workbenches / 20 Guides / 12 References / 0 Comparisons**. All five exact supplied Nov30 files read (Keyword 60241 B, PageTraffic 4205, overview 6626, Coverage ZIP 867, Performance ZIP 5253). No directory search, raw data commit, or assumption about auxiliary dates.
+
+### Search and analytics
+
+| Source | Actual interval and observed result | Interpretation |
+|---|---|---|
+| GSC Web chart | Aug29–Nov28, 92 days: **1,525 impressions / 18 clicks / 1.18% CTR**, weighted daily position approx.20.55 | Previous rolling window Aug21–Nov20: 1,342/17. Net +183/+1 is not one week's acquisition since dates rolled. |
+| Matched 7-day windows | **Nov22–28: 263/2, 0.76%, pos.18.76** vs **Nov15–21: 238/2, 0.84%, pos.15.31** | +25 impressions (+10.5%), clicks flat. Compared from this export; not last export's Nov14–20 window. |
+| Complete calendar weeks | **Nov16–22: 231/2, 0.87%** vs **Nov9–15: 206/8, 3.88%** | +25 impressions, −6 clicks. Nov23–29 incomplete (GSC ends Nov28); do not conflate the matched rolling 7 days with Mon–Sun. Small counts, no causal claim. |
+| Visible GSC tables | 79 query rows **440/0** and 84 URL rows **1,658/18** | Previous 85/411/0 and 82/1,466/17. Query anonymization/aggregation, URL aggregation and property totals differ. No weekly query→URL click attribution. |
+| GA4 overview | Nov2–29: **105 active / 103 new / 15.69s / 741 events** | Previous Oct26–Nov22: 115/112/18.45s/866; 21 days overlap. Organic first-user active **14** and organic sessions **15** vs15/16; Google3/3, Bing8/8, DDG3/4. Direct87/105 active (82.9%),90/111 sessions. Other origins not organic. |
+| Auxiliary Keyword / PageTraffic | 770 rows **1,103/19, 1.72%**; 51 rows **1,729/19, 1.10%** | Prior 703rows988/17 and50rows1,513/17. No verified engine/property/period metadata; advertising-impressions header. Use as priority signals, not dated Google totals or GA sessions. |
+| Coverage | Sep4–Nov27, latest count **4**, same affected URLs as last report | Fresher chart than Nov16-ending previous export, no count change after Nov7. Issue-specific drilldown, not full indexed inventory. 1970 crawl field is missing/sentinel, not historical crawl evidence. |
+
+- **PPS Tool 177/8, pos.6.43** vs165/8,6.41 remains the most-clicked visible page. GA4 title14 views/9 active/45 events, not confirmed organic task completions. The directly reproduced 6A correctness gap takes priority over metadata or further copy edits.
+- **Digital Studio 7 URLs 305/2** vs228/2. ADAT Guide206/2 vs136/2, optical76/0 vs70/0. `adat vs spdif`34/0 vs29/0; S/MUX/converter intent remains covered. No extra keyword page. USB4 Tunneling Reference108/1,pos.8.03 vs104/0,15.70; USB4 workbench147/0. Current evidence journey already addresses host/port/OS verification; no title or canonical churn.
+- **Brick 2 URLs 15/1** vs10/0; Guide14/1, Control Path Selector1/0. First retained brick landing click; `lpf2 connector`5/0 vs2/0 is a distinct query observation, not an attribution. Drum3 URLs6/0 and VR2 URLs4/0 unchanged. No all-Tools indexed inference. Analog6 URLs73/1 vs54/1.
+- **PoE 8 URLs 308/0** vs265/0; Class Checker175/0, Failure Isolator66/0. `poe class`102/0, `poe tester with pass fail`36/0 (prior84 and20). Inventory evidence and live-test intent differ: existing Tool cannot measure/classify the actual port. Prior exact Class/Failure analysis reused; no fake live tester, filler or change solely for impressions. Small SPR AVS query (2/0) is not a reason to broaden PPS calculation; existing guide and PPS notes distinguish AVS.
+- GA4 title aggregation (views/events): digital21/40, drums34/99, brick54/91, VR51/75, PoE3/3, analog5/13. Non-additive active users and 28-day overlap plus older QA make title aggregates unsuitable for actual acquisitions or conversion. Empty platform key events section gives no named event/date/channel/Tool outcome. No causal attribution to Nov16 help or Nov30 repair.
+
+### Coverage and AdSense-oriented review
+
+- Same discovered-not-indexed samples: display-dsc-mst, mst-daisy-chain, usb-pd-pps, vr-tracking-evidence-isolator. Depth2 each, 3/2/4/8 distinct inbound pages; graph has zero orphans. On normal and Googlebot UAs all return 200 with exact static content and correct self canonicals, no HTML/header noindex, in 111-entry sitemap and reachable under robots Allow. Removed shared-hub URL also accessible; absence from this issue sample does not prove indexing. **Type 4 / NO-CHANGE**, not a confirmed Google crawl or indexing fix. See [Google's issue guidance](https://support.google.com/webmasters/answer/7440203?hl=en).
+- Scoped [AdSense page readiness](https://support.google.com/adsense/answer/7299563?hl=en): distinct Tools with documented boundaries, useful Guides/References, Home/navigation/About/Contact/Privacy working in representative mobile/desktop QA. No public filler, ads.txt guess, application, account/policy/consent audit or approval guarantee. GA4 singleton and consistent public contact retained. Protect all existing footer/Findly/badges.
+
+### PPS repair — released and verified
+
+- Nov23's release blocker cleared: real in-app browser opened without workaround or settings changes. Applied only fe33387 public repair/test diffs to clean main and updated PPS-only cache key to `20261130a` and honest sitemap lastmod to Nov30. Existing live calculation now rejects values outside checker domain 1–21V, .01–5A, 1–105W; these are tool input bounds, not universal USB protocol minima or certification. Valid arithmetic, controls, URL, metadata, analytics and Copy/Print semantics unchanged. No duplicate implementation added. Original candidate branch preserved.
+- Implementation **aad3a92c0dfa87c1e377367e605707c7f9300526**. Only assets/app.js PPS guard, PPS HTML asset query, one sitemap lastmod and regression fixture changed. [Exact-SHA GitHub Pages run](https://github.com/canghun13/cablechecklab/actions/runs/46361981430) completed/success. On main, no new pages/Tools/clusters; inventory unchanged.
+- Static 112 HTML/111 URLs and metadata, links, singleton GA4, schema, IDs; syntax and Git diff check; 112 HTML source parity beyond PPS cache key, all footer/Home badge preserved. PPS **236 states** input/change parity, invalid/out-of-range/exact boundary, stale Copy protection, Reset, Print handler/named event fixture PASS. Unknown cable power/data, Digital Studio **9,906** and Analog Audio **4,095** states PASS. Native print preview/physical charging not tested; independent fixture checks invocation and existing print CSS boundary.
+- Actual browser local and production: **36 viewport checks** (PPS 390/768/900/1024/1280/1440 and six Home/optical/VR evidence/About/Contact/Privacy controls at 390/1440, each environment). No overflow/field clipping, single H1, PPS fields contained. Default27W, 6A invalid/no54W, 30W ceiling vs33W request mismatch, blank/reversed range invalid, exact21V/5A/105W match, Reset, real Copy of invalid result, Menu and keyboard disclosure pass. Console warnings/errors 0 observed. Operational browser visits may contribute GA; local preview omits GA in served copy, not source.
+- Production **122 HTTP200/source parity**: 111 indexable HTML, six extra Googlebot checks, five sitemap/robots/shared assets. Correct canonical/noindex checks. Screenshot retained outside Git. Test tab closed, viewport reset, loopback port 8766 has zero listeners, and the disposable combined report/QA/preview helper was removed. Original reports remain untouched. No source/config change to bypass infrastructure.
+
+### Expansion decision
+
+- **NO-GO new cluster; HOLD useful standalone actions.** [Integrated decision and evidence](research/2026-11-30-cluster-discovery.md) plus A/B ledgers preserve exact searches and exclusions. 33 initial targets; 25 named provisional after eight historic action exclusions; 20 coarse names after further overlap, of which five are out of scope or unsafe. Fifteen connection-adjacent screens are not fifteen qualified markets. No volume/KD or SERP ranks inferred.
+- Reviewed MADI, Ambisonic capture, BLE, retro cassette and removable boot tasks at Tool level. MADI frame preflight and channel allocation are distinct, but preservation is model-dependent and clock/fault duplicates shipped Digital Studio. BLE has more independent artifacts but strong exact free implementations and a developer-heavy audience; parent verified SimpleBLE's built-in Wearable example in-browser (23 bytes/four fields; no permissions or hardware). Capturing raw/decoded multi-channel audio, tape playback/recovery and boot readiness face scope, free substitutes or a weak fourth task. The week's release allowance is unused, not a quality veto.
+
+### Next checks
+
+1. Use complete Nov23–29 versus Nov16–22 when available. Keep rolling windows separate; monitor PPS/ADAT/USB4/Brick query and landing signals without claiming causal growth.
+2. When supplied, compare full Coverage/URL Inspection and date/channel/Tool-named events with QA excluded. Keep Type 4 unless a concrete defect appears.
+3. Retain old exclusions and this week's new decision ledger. No broad rewrites or new Tool family merely because a query appears once.
+
+### Final Git check
+
+- This documentation-only closeout is the final commit; resolve its SHA from Git after pushing (a commit cannot include its own hash). Before committing, implementation HEAD, origin/main and actual main matched at aad3a92 and only the owned handover/research files remained. After pushing verify exact final SHA Pages success, actual fetched remote equality, 0/0 divergence and clean working tree. No further public modification or sitemap date changes belong in that commit.
