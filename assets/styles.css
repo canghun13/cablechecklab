@@ -123,6 +123,16 @@ h3 { font-size: 1.22rem; margin: 0 0 8px; }
   main[data-tool="cable"] .field:not(.full) { align-content: start; }
   main[data-tool="hubbandwidth"] .field:not(.full) { align-content: start; }
 }
+@media screen and (min-width: 641px) {
+  main[data-tool="pps"] .field { align-content: start; }
+  /* Share label, input and note tracks so wrapped text cannot offset a paired input. */
+  @supports (grid-template-rows: subgrid) {
+    main[data-tool="pps"] .field-grid > .field {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+    }
+  }
+}
 main[data-tool="poeisolation"] .field,
 main[data-tool="poepassthrough"] .field { align-content: end; }
 .field.full { grid-column: 1 / -1; }

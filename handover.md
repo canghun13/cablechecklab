@@ -2754,3 +2754,8 @@ Normal Chrome and Googlebot Smartphone requests returned identical final HTML fo
 ### Final Git check
 
 - This documentation-only closeout is the final commit; resolve its SHA from Git after pushing (a commit cannot include its own hash). Before committing, implementation HEAD, origin/main and actual main matched at aad3a92 and only the owned handover/research files remained. After pushing verify exact final SHA Pages success, actual fetched remote equality, 0/0 divergence and clean working tree. No further public modification or sitemap date changes belong in that commit.
+
+### November 30 follow-up — PPS desktop form alignment
+
+- User screenshot showed the maximum-current box 24px lower and 24px taller than the paired power box at 1280px. Fixed only the PPS two-column screen layout (641px+): intrinsic field sizing prevents a sibling note from stretching another input; shared subgrid rows keep inputs aligned when either label wraps. Updated only the PPS CSS cache key. Form, calculator, other pages, footers and sitemap unchanged.
+- Local Chrome: all three pairs have equal top positions and 46px input heights at 641/768/900/901/1024/1280/1440px; 390/640px input geometry exactly unchanged. 6A invalid and Reset to 27W pass; no browser warnings/errors observed. Static 112/111 and 236 PPS regression states pass. Verify deployment and live geometry for this follow-up commit from GitHub Pages/Git, not the previous review SHA.
