@@ -1030,28 +1030,54 @@
   }
 
   function poeClassCheck() {
-    const pseType = number('pcPseType');
+    const pseType = value('pcPseType');
     const pdClass = number('pcPdClass');
     const portWatts = number('pcPortWatts');
-    const maxClass = { 1: 3, 2: 4, 3: 6, 4: 8 }[pseType];
-    const pdWatts = { 1: 3.84, 2: 6.49, 3: 13, 4: 25.5, 5: 40, 6: 51, 7: 62, 8: 71.3 }[pdClass];
-    const pseWatts = { 1: 4, 2: 7, 3: 15.4, 4: 30, 5: 45, 6: 60, 7: 75, 8: 90 }[pdClass];
-    if (!maxClass || !pdWatts || !Number.isFinite(portWatts) || portWatts < 0) {
-      paint('bad', 'Check input', '—', 'Choose a valid IEEE PSE Type, PD Class, and non-negative port ceiling.', ['Use 0 W only when the per-port allocation is genuinely unknown.'], 'No standards-based match is produced from incomplete declarations.');
+    const types = {
+      1: { name: 'Type 1', maxClass: 3, maxWatts: 15.4 },
+      2: { name: 'Type 2', maxClass: 4, maxWatts: 30 },
+      3: { name: 'Type 3 (pair support unknown)', maxClass: 6, maxWatts: 60 },
+      '3-two': { name: 'Type 3 (2-pair only)', maxClass: 4, maxWatts: 30 },
+      '3-four': { name: 'Type 3 (4-pair capable)', maxClass: 6, maxWatts: 60 },
+      4: { name: 'Type 4', maxClass: 8, maxWatts: 90 }
+    };
+    const source = Object.hasOwn(types, pseType) ? types[pseType] : null;
+    const pdWatts = { 0: 13, 1: 3.84, 2: 6.49, 3: 13, 4: 25.5, 5: 40, 6: 51, 7: 62, 8: 71.3 }[pdClass];
+    const pseWatts = { 0: 15.4, 1: 4, 2: 7, 3: 15.4, 4: 30, 5: 45, 6: 60, 7: 75, 8: 90 }[pdClass];
+    const classUnknown = value('pcPdClass') === 'unknown';
+    const page = 'Page: https://cablechecklab.com/<wbr>tools/<wbr>poe-class-checker/';
+    const confidence = 'This compares declared IEEE class boundaries, not live negotiation. Classification, LLDP, Autoclass, dual-signature PDs, cable condition, temperature, switch policy, and exact product implementation can change allocated or delivered power.';
+    if (!source || (!classUnknown && !pdWatts) || !Number.isFinite(portWatts) || portWatts < 0) {
+      paint('bad', 'Check input', '—', 'Choose a valid IEEE PSE Type, PD Class, and non-negative port ceiling.', ['Use 0 W only when the per-port allocation is genuinely unknown.', page], 'No class match is produced from invalid inputs.');
       return;
     }
-    const typeFits = pdClass <= maxClass;
+    if (portWatts > source.maxWatts) {
+      paint('bad', 'Check input', '—', 'The entered ceiling exceeds the IEEE power limit for the selected source.', ['Entered source: ' + source.name + '; ceiling: ' + fmt(portWatts, 2) + ' W.', 'Maximum PSE allocation for this source category: ' + fmt(source.maxWatts) + ' W. Check the exact port specification and whether the value is a switch-wide budget or proprietary rating.', page], 'No class match is produced from contradictory declarations.');
+      return;
+    }
     const portKnown = portWatts > 0;
+    const portRecord = portKnown ? 'Declared per-port ceiling: ' + fmt(portWatts, 2) + ' W.' : 'Per-port allocation remains unknown. Check the exact port specification.';
+    if (classUnknown) {
+      paint('warn', 'PD class unverified', 'Find the device class', 'The required PSE allocation cannot be compared until the PD class is documented.', ['Entered source: ' + source.name + '.', portRecord, 'Read the IEEE class in the PD specification or obtain a classification reading from a compatible PSE or tester. Select Class 0 only when legacy default classification is documented or observed.', page], confidence);
+      return;
+    }
+    const typeFits = pdClass <= source.maxClass;
+    const pairsUnknown = pseType === '3' && pdClass >= 5 && pdClass <= 6;
     const portFits = !portKnown || portWatts >= pseWatts;
     const list = [
       'Class ' + pdClass + ' can require up to ' + fmt(pseWatts, 1) + ' W allocated at the PSE and provides up to ' + fmt(pdWatts, 2) + ' W at the PD boundary.',
-      'Entered PSE Type ' + pseType + ' supports standardized Classes 1–' + maxClass + '.',
-      portKnown ? 'Declared per-port ceiling: ' + fmt(portWatts, 1) + ' W.' : 'Per-port allocation remains unknown; the total switch budget is not a substitute.'
+      'Entered PSE: ' + source.name + '. Upper class limit for this source category: Class ' + source.maxClass + '.',
+      portRecord
     ];
+    if (pdClass === 0) list.push('Legacy Class 0 uses the Class 3 power allocation. A Type 3 or Type 4 PSE assigns such a Type 1 PD to Class 3.');
     if (!typeFits) list.push('The requested PD class is above the entered PSE Type range.');
     if (!portFits) list.push('The entered per-port ceiling is below the PSE allocation associated with Class ' + pdClass + '.');
-    const kind = !typeFits || !portFits ? 'bad' : portKnown ? 'ok' : 'warn';
-    paint(kind, kind === 'bad' ? 'Class mismatch' : kind === 'ok' ? 'Declared class fit' : 'Port ceiling unverified', 'Type ' + pseType + ' → Class ' + pdClass, kind === 'bad' ? 'The entered source cannot satisfy the requested standardized class on paper.' : kind === 'ok' ? 'The entered Type and per-port ceiling cover the requested class.' : 'The Type covers the class, but the exact port allocation is missing.', list, 'This compares IEEE class boundaries, not live negotiation. Multi-event classification, LLDP, Autoclass, dual-signature PDs, cable condition, temperature, switch policy, and exact product implementation can change allocated or delivered power.');
+    if (pairsUnknown) list.push('Class 5 and Class 6 require four-pair power. Confirm that this Type 3 port supports it.');
+    list.push(page);
+    const kind = !typeFits || !portFits ? 'bad' : portKnown && !pairsUnknown ? 'ok' : 'warn';
+    const label = kind === 'bad' ? 'Class mismatch' : kind === 'ok' ? 'Declared class fit' : pairsUnknown ? 'Four-pair support unverified' : 'Port ceiling unverified';
+    const text = kind === 'bad' ? 'The entered source cannot cover the requested standardized class on paper.' : kind === 'ok' ? 'The entered Type and per-port ceiling cover the requested class. Confirm the exact port configuration.' : 'Confirm the missing port evidence before deciding whether this source covers the requested class.';
+    paint(kind, label, 'Type ' + pseType[0] + ' → Class ' + pdClass, text, list, confidence);
   }
 
   function poeEquipmentSelector() {
